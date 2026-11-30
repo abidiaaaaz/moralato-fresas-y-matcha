@@ -3,6 +3,13 @@ import presentacionEspecial from "./presentacion-especial-editada.jpg.asset.json
 import procesoPreparacion from "./proceso-preparacion-editada.jpg.asset.json";
 import menuFresas from "./menu-fresas.jpg.asset.json";
 import menuBebidas from "./menu-bebidas.jpg.asset.json";
+import oreoCookie from "./galletas/oreo-cookie.jpg.asset.json";
+import mixCookie from "./galletas/mix-cookie.jpg.asset.json";
+import brownieCookie from "./galletas/brownie-cookie.jpg.asset.json";
+import churroCookie from "./galletas/churro-cookie.jpg.asset.json";
+import cheesecakeCookie from "./galletas/cheesecake-cookie.jpg.asset.json";
+import tripleChocolateChip from "./galletas/triple-chocolate-chip.jpg.asset.json";
+import lotusCookie from "./galletas/lotus-cookie.jpg.asset.json";
 
 /**
  * Carpeta centralizada de recursos reales de Moralato.
@@ -38,3 +45,43 @@ export const moralatoMedia = {
     label: "Menú original de bebidas",
   },
 } as const;
+
+export const moralatoCookies = {
+  oreo: {
+    url: oreoCookie.url,
+    alt: "Oreo Cookie de Moralato con crema y galleta Oreo encima",
+    label: "Oreo Cookie",
+  },
+  mix: {
+    url: mixCookie.url,
+    alt: "Mix Cookie de Moralato con selección de galletas recién horneadas",
+    label: "Mix Cookie",
+  },
+  brownie: {
+    url: brownieCookie.url,
+    alt: "Brownie Cookie de Moralato de chocolate intenso",
+    label: "Brownie Cookie",
+  },
+  churro: {
+    url: churroCookie.url,
+    alt: "Churro Cookie de Moralato con cobertura cremosa y canela",
+    label: "Churro Cookie",
+  },
+  cheesecake: {
+    url: cheesecakeCookie.url,
+    alt: "Cheesecake Cookie de Moralato con queso crema y mermelada de frutos rojos",
+    label: "Cheesecake Cookie",
+  },
+  tripleChocolateChip: {
+    url: tripleChocolateChip.url,
+    alt: "Triple Chocolate Chip de Moralato con trozos de chocolate",
+    label: "Triple Chocolate Chip",
+  },
+  lotus: {
+    url: lotusCookie.url,
+    alt: "Lotus Cookie de Moralato con crema y galleta Lotus Biscoff",
+    label: "Lotus Cookie",
+  },
+} as const;
+
+export type CookieMediaKey = keyof typeof moralatoCookies;

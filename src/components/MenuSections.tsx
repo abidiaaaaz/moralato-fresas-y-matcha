@@ -1,4 +1,4 @@
-import { moralatoMedia } from "@/assets/moralato";
+import { moralatoCookies, moralatoMedia } from "@/assets/moralato";
 import {
   bebidasLattes,
   bebidasMatcha,
@@ -264,62 +264,48 @@ export function MenuSections({ onZoomImage }: MenuSectionsProps) {
               galletas
             </h2>
             <p className="mt-3 text-base text-muted-foreground">
-              Espacio reservado para incorporar las variedades, precios y fotografías reales de
-              nuestras galletas.
+              Siete variedades artesanales con fotografías reales de Moralato.
             </p>
           </div>
 
-          {galletas.length > 0 ? (
-            <div className="mt-10 divide-y divide-border/80">
-              {galletas.map((cookie) => (
-                <div key={cookie.name} className="flex items-baseline justify-between gap-4 py-4">
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold text-foreground">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {galletas.map((cookie) => {
+              const media = moralatoCookies[cookie.imageKey];
+              return (
+                <article
+                  key={cookie.name}
+                  className="group overflow-hidden rounded-2xl border border-border/80 bg-card transition-shadow duration-300 hover:shadow-md"
+                >
+                  <button
+                    type="button"
+                    onClick={() => onZoomImage(media)}
+                    aria-label={`Ampliar fotografía de ${cookie.name}`}
+                    className="block w-full overflow-hidden bg-linen/40 text-left"
+                  >
+                    <img
+                      src={media.url}
+                      alt={media.alt}
+                      loading="lazy"
+                      className="aspect-[4/3.6] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </button>
+                  <div className="flex items-baseline justify-between gap-3 px-4 py-4">
+                    <h3 className="font-display text-2xl font-semibold leading-tight text-foreground">
                       {cookie.name}
                     </h3>
-                    <p className="mt-0.5 text-sm text-muted-foreground">{cookie.description}</p>
-                  </div>
-                  {cookie.price !== undefined && (
-                    <span className="shrink-0 text-base font-semibold tabular-nums text-foreground">
-                      ${cookie.price}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
-              <div className="divide-y divide-border/80 border-y border-border/80">
-                {[1, 2, 3].map((slot) => (
-                  <div
-                    key={slot}
-                    className="flex items-baseline justify-between gap-4 py-5 text-muted-foreground"
-                  >
-                    <div>
-                      <p className="font-display text-2xl font-medium text-foreground/75">
-                        Variedad de galleta {slot}
-                      </p>
-                      <p className="mt-0.5 text-sm">
-                        Nombre e ingredientes reales pendientes de confirmar.
-                      </p>
-                    </div>
-                    <span className="shrink-0 text-xs uppercase tracking-[0.14em] text-sage">
-                      Por confirmar
+                    <span className="shrink-0 text-sm font-semibold tabular-nums text-sage">
+                      ${cookie.price} MXN
                     </span>
                   </div>
-                ))}
-              </div>
+                </article>
+              );
+            })}
+          </div>
 
-              <div className="flex aspect-[4/5] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-linen/60 p-8 text-center">
-                <p className="font-display text-2xl font-semibold text-sage">
-                  Fotografía real de galletas
-                </p>
-                <p className="mt-2 max-w-xs text-sm text-muted-foreground">
-                  Espacio listo para agregar la foto del menú o de las galletas reales de Moralato.
-                </p>
-              </div>
-            </div>
-          )}
+          <p className="mt-8 text-xs text-muted-foreground">
+            Nota: los precios mostrados en la sección de galletas son simulados únicamente para
+            completar este proyecto académico y no representan precios oficiales de Moralato.
+          </p>
         </div>
       </section>
     </>

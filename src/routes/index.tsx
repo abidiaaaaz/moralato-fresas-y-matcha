@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { X } from "lucide-react";
-import { moralatoMedia } from "@/assets/moralato";
+import { Menu, X } from "lucide-react";
+import { moralatoCookies, moralatoMedia } from "@/assets/moralato";
 import { MenuSections } from "@/components/MenuSections";
+import { ContactLocationSection } from "@/components/ContactLocationSection";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,10 +35,21 @@ const featuredHighlights = [
   { name: "crema y nutella", detail: "crema + nutella + 2 toppings", prices: "m $130 · grd $160" },
 ];
 
+const NAV_LINKS = [
+  { href: "#destacado", label: "Destacado" },
+  { href: "#fresas", label: "Fresas" },
+  { href: "#bebidas", label: "Bebidas" },
+  { href: "#galletas", label: "Galletas" },
+  { href: "#galeria", label: "Galería" },
+  { href: "#contacto", label: "Contacto" },
+  { href: "#ubicacion", label: "Ubicación" },
+] as const;
+
 function Index() {
   const [lightbox, setLightbox] = useState<{ url: string; alt: string; label: string } | null>(
     null,
   );
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!lightbox) return;
@@ -53,31 +66,55 @@ function Index() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <a
             href="#portada"
+            onClick={() => setMobileMenuOpen(false)}
             className="shrink-0 font-display text-2xl font-semibold tracking-tight text-sage sm:text-3xl"
           >
             moralato
           </a>
           <nav
             aria-label="Navegación principal"
-            className="flex items-center gap-2.5 text-xs sm:gap-6 sm:text-sm"
+            className="hidden items-center gap-6 text-sm md:flex"
           >
-            <a href="#destacado" className="text-muted-foreground transition-colors hover:text-foreground">
-              Destacado
-            </a>
-            <a href="#fresas" className="text-muted-foreground transition-colors hover:text-foreground">
-              Fresas
-            </a>
-            <a href="#bebidas" className="text-muted-foreground transition-colors hover:text-foreground">
-              Bebidas
-            </a>
-            <a href="#galletas" className="text-muted-foreground transition-colors hover:text-foreground">
-              Galletas
-            </a>
-            <a href="#galeria" className="text-muted-foreground transition-colors hover:text-foreground">
-              Galería
-            </a>
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border/80 text-foreground transition-colors hover:bg-linen md:hidden"
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
+
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Menú móvil"
+            className="border-t border-border/70 bg-background px-5 py-4 md:hidden"
+          >
+            <div className="flex flex-col gap-1">
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-linen"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </nav>
+        )}
       </header>
 
       <main>
@@ -166,30 +203,31 @@ function Index() {
         {/* Menús completos extraídos de las fotografías originales */}
         <MenuSections onZoomImage={setLightbox} />
 
-        {/* Galería con fotografía real del proceso de preparación */}
+        {/* Galería mosaico con fotografías reales de Moralato */}
         <section id="galeria" className="scroll-mt-16 bg-linen py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="max-w-2xl">
               <h2 className="font-display text-4xl font-semibold tracking-tight text-sage sm:text-5xl">
-                Preparadas al momento
+                galería moralato
               </h2>
               <p className="mt-3 text-base text-muted-foreground">
-                Cada vaso se sirve al instante con crema fresca, chocolate y pistache Dubái.
+                Fresas, preparación al momento, bebidas, presentaciones especiales y galletas
+                recién horneadas. Toca cualquier fotografía para ampliarla.
               </p>
             </div>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-12">
-              <figure className="md:col-span-7">
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 md:grid-cols-12">
+              <figure className="flex flex-col sm:col-span-2 md:col-span-7 md:row-span-2">
                 <button
                   type="button"
                   onClick={() => setLightbox(moralatoMedia.procesoPreparacion)}
-                  className="block w-full overflow-hidden rounded-2xl border border-border bg-card transition-opacity hover:opacity-95"
+                  className="group block min-h-0 w-full flex-1 overflow-hidden rounded-2xl border border-border bg-card"
                 >
                   <img
                     src={moralatoMedia.procesoPreparacion.url}
                     alt={moralatoMedia.procesoPreparacion.alt}
                     loading="lazy"
-                    className="aspect-[4/4.6] w-full object-cover"
+                    className="h-full min-h-[320px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </button>
                 <figcaption className="mt-2.5 text-xs text-muted-foreground">
@@ -197,56 +235,103 @@ function Index() {
                 </figcaption>
               </figure>
 
-              <div className="grid gap-6 md:col-span-5">
-                <figure>
-                  <button
-                    type="button"
-                    onClick={() => setLightbox(moralatoMedia.portadaFresas)}
-                    className="block w-full overflow-hidden rounded-2xl border border-border bg-card transition-opacity hover:opacity-95"
-                  >
-                    <img
-                      src={moralatoMedia.portadaFresas.url}
-                      alt={moralatoMedia.portadaFresas.alt}
-                      loading="lazy"
-                      className="aspect-[4/3] w-full object-cover"
-                    />
-                  </button>
-                  <figcaption className="mt-2 text-xs text-muted-foreground">
-                    Fresas frescas y vaso Moralato
-                  </figcaption>
-                </figure>
+              <figure className="md:col-span-5">
+                <button
+                  type="button"
+                  onClick={() => setLightbox(moralatoMedia.portadaFresas)}
+                  className="group block w-full overflow-hidden rounded-2xl border border-border bg-card"
+                >
+                  <img
+                    src={moralatoMedia.portadaFresas.url}
+                    alt={moralatoMedia.portadaFresas.alt}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </button>
+                <figcaption className="mt-2 text-xs text-muted-foreground">
+                  Fresas frescas y vaso Moralato
+                </figcaption>
+              </figure>
 
-                <figure>
-                  <button
-                    type="button"
-                    onClick={() => setLightbox(moralatoMedia.presentacionEspecial)}
-                    className="block w-full overflow-hidden rounded-2xl border border-border bg-card transition-opacity hover:opacity-95"
-                  >
-                    <img
-                      src={moralatoMedia.presentacionEspecial.url}
-                      alt={moralatoMedia.presentacionEspecial.alt}
-                      loading="lazy"
-                      className="aspect-[4/3] w-full object-cover object-bottom"
-                    />
-                  </button>
-                  <figcaption className="mt-2 text-xs text-muted-foreground">
-                    Presentación especial Dubái
-                  </figcaption>
-                </figure>
-              </div>
+              <figure className="md:col-span-5">
+                <button
+                  type="button"
+                  onClick={() => setLightbox(moralatoCookies.mix)}
+                  className="group block w-full overflow-hidden rounded-2xl border border-border bg-card"
+                >
+                  <img
+                    src={moralatoCookies.mix.url}
+                    alt={moralatoCookies.mix.alt}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </button>
+                <figcaption className="mt-2 text-xs text-muted-foreground">
+                  Galletas artesanales Moralato
+                </figcaption>
+              </figure>
+
+              <figure className="md:col-span-4">
+                <button
+                  type="button"
+                  onClick={() => setLightbox(moralatoMedia.presentacionEspecial)}
+                  className="group block w-full overflow-hidden rounded-2xl border border-border bg-card"
+                >
+                  <img
+                    src={moralatoMedia.presentacionEspecial.url}
+                    alt={moralatoMedia.presentacionEspecial.alt}
+                    loading="lazy"
+                    className="aspect-[4/4.2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </button>
+                <figcaption className="mt-2 text-xs text-muted-foreground">
+                  Presentación especial Dubái
+                </figcaption>
+              </figure>
+
+              <figure className="md:col-span-4">
+                <button
+                  type="button"
+                  onClick={() => setLightbox(moralatoMedia.menuBebidas)}
+                  className="group block w-full overflow-hidden rounded-2xl border border-border bg-card"
+                >
+                  <img
+                    src={moralatoMedia.menuBebidas.url}
+                    alt={moralatoMedia.menuBebidas.alt}
+                    loading="lazy"
+                    className="aspect-[4/4.2] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </button>
+                <figcaption className="mt-2 text-xs text-muted-foreground">
+                  Matchas ceremoniales y lattes
+                </figcaption>
+              </figure>
+
+              <figure className="sm:col-span-2 md:col-span-4">
+                <button
+                  type="button"
+                  onClick={() => setLightbox(moralatoCookies.cheesecake)}
+                  className="group block w-full overflow-hidden rounded-2xl border border-border bg-card"
+                >
+                  <img
+                    src={moralatoCookies.cheesecake.url}
+                    alt={moralatoCookies.cheesecake.alt}
+                    loading="lazy"
+                    className="aspect-[4/4.2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </button>
+                <figcaption className="mt-2 text-xs text-muted-foreground">
+                  Cheesecake Cookie recién horneada
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>
+
+        <ContactLocationSection />
       </main>
 
-      <footer className="border-t border-border bg-background py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-8">
-          <span className="font-display text-2xl font-semibold text-sage">moralato</span>
-          <p className="text-xs text-muted-foreground">
-            Fotografías reales y menú original de Moralato.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {/* Visor ampliado para fotografías y menús originales */}
       {lightbox && (

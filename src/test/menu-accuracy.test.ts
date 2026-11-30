@@ -7,7 +7,9 @@ import {
   fresasConChocolate,
   fresasConCrema,
   galletas,
+  moralatoLocation,
 } from "@/data/menu";
+import { validateContactForm } from "@/components/ContactLocationSection";
 
 describe("Menú original de Moralato", () => {
   it("incluye todas las fresas con crema y sus precios exactos", () => {
@@ -60,7 +62,48 @@ describe("Menú original de Moralato", () => {
     ]);
   });
 
-  it("mantiene la categoría de galletas lista sin inventar productos ni precios", () => {
-    expect(galletas).toEqual([]);
+  it("incluye las siete variedades de galletas con los precios simulados solicitados", () => {
+    expect(galletas.map(({ name, price }) => ({ name, price }))).toEqual([
+      { name: "Oreo Cookie", price: 55 },
+      { name: "Mix Cookie", price: 60 },
+      { name: "Brownie Cookie", price: 55 },
+      { name: "Churro Cookie", price: 50 },
+      { name: "Cheesecake Cookie", price: 60 },
+      { name: "Triple Chocolate Chip", price: 55 },
+      { name: "Lotus Cookie", price: 55 },
+    ]);
+  });
+
+  it("valida campos obligatorios y teléfono en el formulario de contacto", () => {
+    const invalid = validateContactForm({
+      fullName: "",
+      phone: "12345",
+      product: "",
+      size: "",
+      quantity: "0",
+      message: "",
+    });
+    expect(invalid.fullName).toBeDefined();
+    expect(invalid.phone).toBeDefined();
+    expect(invalid.product).toBeDefined();
+    expect(invalid.size).toBeDefined();
+    expect(invalid.quantity).toBeDefined();
+
+    const valid = validateContactForm({
+      fullName: "Sofía Aranda",
+      phone: "33 1234 5678",
+      product: "crema dubai",
+      size: "Grande (grd)",
+      quantity: "2",
+      message: "Sin nuez",
+    });
+    expect(valid).toEqual({});
+  });
+
+  it("conserva la dirección y enlace oficial de Google Maps", () => {
+    expect(moralatoLocation.address).toBe(
+      "Calz. Federalistas 2236, Jardines del Valle, Zapopan, Jalisco, México.",
+    );
+    expect(moralatoLocation.mapsUrl).toBe("https://maps.app.goo.gl/gAy6FTgrvteETRZ49");
   });
 });

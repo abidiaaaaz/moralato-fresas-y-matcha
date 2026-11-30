@@ -1,3 +1,5 @@
+import type { CookieMediaKey } from "@/assets/moralato";
+
 export interface StrawberryItem {
   name: string;
   ingredients: string;
@@ -21,8 +23,8 @@ export interface MenuExtra {
 
 export interface CookieItem {
   name: string;
-  description: string;
-  price?: number;
+  price: number;
+  imageKey: CookieMediaKey;
 }
 
 export const fresasConCrema: StrawberryItem[] = [
@@ -70,7 +72,21 @@ export const extrasBebidas: MenuExtra[] = [
 ];
 
 /**
- * Categoría independiente para galletas.
- * Agrega aquí los productos y precios reales en cuanto estén confirmados.
+ * Categoría independiente de galletas.
+ * Precios simulados únicamente para completar el proyecto académico;
+ * no representan precios oficiales de Moralato.
  */
-export const galletas: CookieItem[] = [];
+export const galletas: CookieItem[] = [
+  { name: "Oreo Cookie", price: 55, imageKey: "oreo" },
+  { name: "Mix Cookie", price: 60, imageKey: "mix" },
+  { name: "Brownie Cookie", price: 55, imageKey: "brownie" },
+  { name: "Churro Cookie", price: 50, imageKey: "churro" },
+  { name: "Cheesecake Cookie", price: 60, imageKey: "cheesecake" },
+  { name: "Triple Chocolate Chip", price: 55, imageKey: "tripleChocolateChip" },
+  { name: "Lotus Cookie", price: 55, imageKey: "lotus" },
+];
+
+export const moralatoLocation = {
+  address: "Calz. Federalistas 2236, Jardines del Valle, Zapopan, Jalisco, México.",
+  mapsUrl: "https://maps.app.goo.gl/gAy6FTgrvteETRZ49",
+} as const;
