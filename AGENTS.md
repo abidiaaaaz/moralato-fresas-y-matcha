@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Serve the existing Moralato media through the central registry using root-relative paths in `public/images/moralato/`; these portable files work on Vercel without Lovable's asset proxy. Preserve original asset pointers for provenance.

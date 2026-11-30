@@ -1,47 +1,34 @@
-import portadaFresas from "./portada-fresas.jpg.asset.json";
-import presentacionEspecial from "./presentacion-especial-editada.jpg.asset.json";
-import procesoPreparacion from "./proceso-preparacion-editada.jpg.asset.json";
-import menuFresas from "./menu-fresas.jpg.asset.json";
-import menuBebidas from "./menu-bebidas.jpg.asset.json";
-import oreoCookie from "./galletas/oreo-cookie.jpg.asset.json";
-import mixCookie from "./galletas/mix-cookie.jpg.asset.json";
-import brownieCookie from "./galletas/brownie-cookie.jpg.asset.json";
-import churroCookie from "./galletas/churro-cookie.jpg.asset.json";
-import cheesecakeCookie from "./galletas/cheesecake-cookie.jpg.asset.json";
-import tripleChocolateChip from "./galletas/triple-chocolate-chip.jpg.asset.json";
-import lotusCookie from "./galletas/lotus-cookie.jpg.asset.json";
-import cuceiLogo from "./cucei-logo.webp.asset.json";
-
 /**
  * Carpeta centralizada de recursos reales de Moralato.
- * Para reemplazar cualquier fotografía, sustituye el archivo correspondiente
- * en src/assets/moralato/ y actualiza su importación aquí.
+ * Las imágenes se sirven desde public/images/moralato/ tanto en Lovable como
+ * en Vercel. Los punteros originales se conservan como respaldo de procedencia.
+ * Para reemplazar una fotografía, sustituye el archivo público correspondiente.
  */
 export const moralatoMedia = {
   portadaFresas: {
-    url: portadaFresas.url,
+    url: "/images/moralato/portada-fresas.jpg",
     alt: "Fotografía promocional de fresas frescas con vaso Moralato Dubái al centro",
     label: "Portada promocional",
   },
   presentacionEspecial: {
-    url: presentacionEspecial.url,
+    url: "/images/moralato/presentacion-especial-editada.jpg",
     alt: "Presentación especial Moralato con campana plateada, vaso de fresas Dubái y barra de chocolate con pistache y kataifi",
     label: "Presentación especial",
     edited: "Encuadre limpio, luz y contraste ajustados sutilmente",
   },
   procesoPreparacion: {
-    url: procesoPreparacion.url,
+    url: "/images/moralato/proceso-preparacion-editada.jpg",
     alt: "Proceso de preparación en Moralato sirviendo crema, chocolate y crema de pistache Dubái en vasos con fresas frescas",
     label: "Proceso de preparación",
     edited: "Iluminación, contraste y recorte refinados",
   },
   menuFresas: {
-    url: menuFresas.url,
+    url: "/images/moralato/menu-fresas.jpg",
     alt: "Menú original de fresas con crema y fresas con chocolate de Moralato",
     label: "Menú original de fresas",
   },
   menuBebidas: {
-    url: menuBebidas.url,
+    url: "/images/moralato/menu-bebidas.jpg",
     alt: "Menú original de bebidas matcha y lattes de Moralato",
     label: "Menú original de bebidas",
   },
@@ -49,37 +36,37 @@ export const moralatoMedia = {
 
 export const moralatoCookies = {
   oreo: {
-    url: oreoCookie.url,
+    url: "/images/moralato/galletas/oreo-cookie.jpg",
     alt: "Oreo Cookie de Moralato con crema y galleta Oreo encima",
     label: "Oreo Cookie",
   },
   mix: {
-    url: mixCookie.url,
+    url: "/images/moralato/galletas/mix-cookie.jpg",
     alt: "Mix Cookie de Moralato con selección de galletas recién horneadas",
     label: "Mix Cookie",
   },
   brownie: {
-    url: brownieCookie.url,
+    url: "/images/moralato/galletas/brownie-cookie.jpg",
     alt: "Brownie Cookie de Moralato de chocolate intenso",
     label: "Brownie Cookie",
   },
   churro: {
-    url: churroCookie.url,
+    url: "/images/moralato/galletas/churro-cookie.jpg",
     alt: "Churro Cookie de Moralato con cobertura cremosa y canela",
     label: "Churro Cookie",
   },
   cheesecake: {
-    url: cheesecakeCookie.url,
+    url: "/images/moralato/galletas/cheesecake-cookie.jpg",
     alt: "Cheesecake Cookie de Moralato con queso crema y mermelada de frutos rojos",
     label: "Cheesecake Cookie",
   },
   tripleChocolateChip: {
-    url: tripleChocolateChip.url,
+    url: "/images/moralato/galletas/triple-chocolate-chip.jpg",
     alt: "Triple Chocolate Chip de Moralato con trozos de chocolate",
     label: "Triple Chocolate Chip",
   },
   lotus: {
-    url: lotusCookie.url,
+    url: "/images/moralato/galletas/lotus-cookie.jpg",
     alt: "Lotus Cookie de Moralato con crema y galleta Lotus Biscoff",
     label: "Lotus Cookie",
   },
@@ -88,6 +75,6 @@ export const moralatoCookies = {
 export type CookieMediaKey = keyof typeof moralatoCookies;
 
 export const cuceiInstitutionLogo = {
-  url: cuceiLogo.url,
+  url: "/images/moralato/cucei-logo.webp",
   alt: "Logotipo oficial de CUCEI - Universidad de Guadalajara",
 } as const;

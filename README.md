@@ -32,6 +32,12 @@ No alteres los productos ni los logotipos de Moralato.
 
 Organiza las imágenes en una carpeta de recursos para que puedan modificarse o reemplazarse fácilmente.
 
+## Fotografías en Vercel
+
+Las 12 fotografías originales y el logotipo de CUCEI están incluidos en `public/images/moralato/`, con las galletas en su subcarpeta `galletas/`. Sus rutas se centralizan en `src/assets/moralato/index.ts` y no dependen del servicio de imágenes de Lovable. Los archivos `.asset.json` se conservan únicamente como respaldo de procedencia.
+
+Después de sincronizar estos cambios con GitHub, vuelve a desplegar en Vercel la versión que incluya la carpeta pública. Comprueba, por ejemplo, `/images/moralato/portada-fresas.jpg` en tu dominio publicado. No se necesitan claves, enlaces temporales ni reglas de redirección para servir las imágenes.
+
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
