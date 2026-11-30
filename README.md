@@ -1,60 +1,88 @@
-# Moralato Fresas y Matcha
+# MORALATO – Fresas, Galletas y Matcha
 
-Fotografías reales y menú original
+## Descripción del proyecto
 
-Voy a proporcionar cinco fotografías reales de Moralato. Es muy importante que utilices estas imágenes dentro de la página y no las sustituyas por fotografías genéricas.
+Moralato es una página web creada para presentar los productos de una cafetería y postrería ubicada en Zapopan, Jalisco. El sitio permite conocer las diferentes opciones del menú, visualizar fotografías de los productos y consultar la información del establecimiento.
 
-Distribuye las imágenes de la siguiente manera:
+El proyecto se desarrolló con apoyo de Inteligencia Artificial, utilizando Lovable para generar y modificar la página web. También se utilizaron GitHub para almacenar el código y Vercel para publicar el sitio en internet.
 
-Utiliza la fotografía promocional de las fresas como imagen principal de la portada.
+## Objetivo
 
-Utiliza la imagen del menú de fresas para obtener los nombres, variedades y precios reales.
+Crear una página web atractiva, organizada y fácil de utilizar, que permita mostrar los productos de Moralato y facilitar que los visitantes conozcan su menú, ubicación y opciones de contacto.
 
-Utiliza la imagen del menú de bebidas para mostrar las opciones y sus respectivos precios.
+## Secciones de la página
 
-Utiliza la fotografía de la presentación especial en una sección destacada.
+- **Inicio:** presentación del establecimiento y sus productos principales.
+- **Fresas:** menú con diferentes combinaciones, como fresas con crema, chocolate Dubái, Lotus y Nutella.
+- **Bebidas:** variedad de bebidas, entre ellas diferentes preparaciones de matcha y lattes.
+- **Galletas:** sección con fotografías y nombres de las distintas variedades disponibles.
+- **Galería:** fotografías de los productos y de su preparación.
+- **Contacto:** formulario para ingresar datos y seleccionar el producto de interés.
+- **Ubicación:** información del establecimiento y acceso a su ubicación en Google Maps.
 
-Utiliza la fotografía del proceso de preparación en la galería.
+## Funcionalidades
 
-Extrae cuidadosamente la información visible en los menús y conserva los nombres y precios originales.
+- Navegación entre las diferentes secciones de la página.
+- Visualización de fotografías de los productos.
+- Consulta de las opciones del menú.
+- Formulario para ingresar información de contacto y productos de interés.
+- Diseño adaptable a diferentes tamaños de pantalla.
+- Acceso a la ubicación del establecimiento.
 
-Para las fresas, destaca especialmente las combinaciones Dubái, Lotus, Nutella y chocolate.
+**Nota:** El formulario tiene fines demostrativos y permite visualizar una confirmación en pantalla, pero no procesa pedidos reales. Algunos precios de las galletas se utilizaron como ejemplos y no representan precios oficiales del establecimiento.
 
-Para las bebidas, destaca el matcha y sus diferentes variedades, además de los lattes.
+## Herramientas utilizadas
 
-No inventes productos, ingredientes ni precios. Si algún dato no es legible, déjalo pendiente de confirmar.
+- **Lovable:** herramienta de Inteligencia Artificial utilizada para generar, modificar y organizar la página web.
+- **GitHub:** plataforma utilizada para almacenar el código fuente y llevar el control de los cambios mediante commits.
+- **Vercel:** servicio utilizado para desplegar y publicar el proyecto en internet.
+- **HTML, CSS y JavaScript:** tecnologías utilizadas en la estructura, presentación y funcionamiento del sitio.
 
-Edición de imágenes
+## Imágenes del proyecto
 
-Modifica al menos una fotografía para mejorar su presentación visual. Puedes realizar ajustes sutiles de iluminación, contraste, encuadre y recorte, conservando la apariencia original del producto.
+Las fotografías utilizadas en la página se encuentran organizadas dentro de la carpeta `public/images/moralato/`. En esta ubicación se almacenan las imágenes de los productos, bebidas, galletas y galería.
 
-No alteres los productos ni los logotipos de Moralato.
+También se incluye el logotipo de CUCEI en el apartado correspondiente al pie de página.
 
-Organiza las imágenes en una carpeta de recursos para que puedan modificarse o reemplazarse fácilmente.
+## Instalación y ejecución
 
-## Fotografías en Vercel
+Para ejecutar el proyecto de manera local, es necesario tener instalado Node.js.
 
-Las 12 fotografías originales y el logotipo de CUCEI están incluidos en `public/images/moralato/`, con las galletas en su subcarpeta `galletas/`. Sus rutas se centralizan en `src/assets/moralato/index.ts` y no dependen del servicio de imágenes de Lovable. Los archivos `.asset.json` se conservan únicamente como respaldo de procedencia.
+1. Clonar el repositorio:
 
-Después de sincronizar estos cambios con GitHub, vuelve a desplegar en Vercel la versión que incluya la carpeta pública. Comprueba, por ejemplo, `/images/moralato/portada-fresas.jpg` en tu dominio publicado. No se necesitan claves, enlaces temporales ni reglas de redirección para servir las imágenes.
+   ```bash
+   git clone https://github.com/abidjaaaaz/moralato-fresas-y-matcha.git
+   ```
 
-This project was built with [Lovable](https://lovable.dev).
+2. Entrar a la carpeta del proyecto:
 
-## Build with Lovable
+   ```bash
+   cd moralato-fresas-y-matcha
+   ```
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/58cae17e-db01-43b5-8292-436a9811ae63).
+3. Instalar las dependencias:
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+   ```bash
+   npm install
+   ```
 
-## Development
+4. Iniciar el servidor de desarrollo:
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+   ```bash
+   npm run dev
+   ```
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## Enlaces del proyecto
+
+- **Página publicada:** https://moralato-fresas-y-matcha.vercel.app/
+- **Repositorio de GitHub:** https://github.com/abidjaaaaz/moralato-fresas-y-matcha
+- **Proyecto en Lovable:** https://lovable.dev/projects/58cae17e-db01-43b5-8292-436a9811ae63
+
+## Autora
+
+**Sofía Abigail Aranda Díaz**
+
+Centro Universitario de Ciencias Exactas e Ingenierías (CUCEI)  
+Universidad de Guadalajara
+
+Proyecto académico – 2026B
