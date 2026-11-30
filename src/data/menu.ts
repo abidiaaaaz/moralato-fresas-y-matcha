@@ -19,6 +19,12 @@ export interface MenuExtra {
   price: number;
 }
 
+export interface CookieItem {
+  name: string;
+  description: string;
+  price?: number;
+}
+
 export const fresasConCrema: StrawberryItem[] = [
   { name: "crema tradicionales", ingredients: "crema y fresa + 2 toppings", priceM: 110, priceGrd: 125 },
   { name: "congeladas trituradas", ingredients: "fresas y crema trituradas + 2 toppings", priceM: 110, priceGrd: 125 },
@@ -62,3 +68,9 @@ export const extrasBebidas: MenuExtra[] = [
   { name: "extra jarabe", price: 15 },
   { name: "extra foam", price: 20 },
 ];
+
+/**
+ * Categoría independiente para galletas.
+ * Agrega aquí los productos y precios reales en cuanto estén confirmados.
+ */
+export const galletas: CookieItem[] = [];

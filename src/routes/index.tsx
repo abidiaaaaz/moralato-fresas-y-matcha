@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { moralatoMedia } from "@/assets/moralato";
@@ -38,6 +38,15 @@ function Index() {
     null,
   );
 
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightbox]);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b border-border/70 bg-background/90 backdrop-blur-md">
@@ -50,7 +59,7 @@ function Index() {
           </a>
           <nav
             aria-label="Navegación principal"
-            className="flex items-center gap-3.5 text-xs sm:gap-7 sm:text-sm"
+            className="flex items-center gap-2.5 text-xs sm:gap-6 sm:text-sm"
           >
             <a href="#destacado" className="text-muted-foreground transition-colors hover:text-foreground">
               Destacado
@@ -60,6 +69,9 @@ function Index() {
             </a>
             <a href="#bebidas" className="text-muted-foreground transition-colors hover:text-foreground">
               Bebidas
+            </a>
+            <a href="#galletas" className="text-muted-foreground transition-colors hover:text-foreground">
+              Galletas
             </a>
             <a href="#galeria" className="text-muted-foreground transition-colors hover:text-foreground">
               Galería
@@ -155,7 +167,7 @@ function Index() {
         <MenuSections onZoomImage={setLightbox} />
 
         {/* Galería con fotografía real del proceso de preparación */}
-        <section id="galeria" className="scroll-mt-16 bg-background py-20 md:py-28">
+        <section id="galeria" className="scroll-mt-16 bg-linen py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="max-w-2xl">
               <h2 className="font-display text-4xl font-semibold tracking-tight text-sage sm:text-5xl">
@@ -227,7 +239,7 @@ function Index() {
         </section>
       </main>
 
-      <footer className="border-t border-border bg-linen py-10">
+      <footer className="border-t border-border bg-background py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-8">
           <span className="font-display text-2xl font-semibold text-sage">moralato</span>
           <p className="text-xs text-muted-foreground">

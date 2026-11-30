@@ -6,6 +6,7 @@ import {
   extrasFresas,
   fresasConChocolate,
   fresasConCrema,
+  galletas,
   type StrawberryItem,
 } from "@/data/menu";
 
@@ -137,7 +138,13 @@ export function MenuSections({ onZoomImage }: MenuSectionsProps) {
               </button>
               <figcaption className="mt-2.5 flex items-center justify-between text-xs text-muted-foreground">
                 <span>Menú original de fresas</span>
-                <span>Toca para ampliar</span>
+                <button
+                  type="button"
+                  onClick={() => onZoomImage(moralatoMedia.menuFresas)}
+                  className="font-medium text-sage underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                >
+                  Ver foto completa
+                </button>
               </figcaption>
             </figure>
           </div>
@@ -173,7 +180,13 @@ export function MenuSections({ onZoomImage }: MenuSectionsProps) {
               </button>
               <figcaption className="mt-2.5 flex items-center justify-between text-xs text-muted-foreground">
                 <span>Menú original de bebidas</span>
-                <span>Toca para ampliar</span>
+                <button
+                  type="button"
+                  onClick={() => onZoomImage(moralatoMedia.menuBebidas)}
+                  className="font-medium text-sage underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                >
+                  Ver foto completa
+                </button>
               </figcaption>
             </figure>
 
@@ -240,6 +253,73 @@ export function MenuSections({ onZoomImage }: MenuSectionsProps) {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Categoría independiente: Galletas */}
+      <section id="galletas" className="scroll-mt-16 bg-background py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-4xl font-semibold tracking-tight text-sage sm:text-5xl">
+              galletas
+            </h2>
+            <p className="mt-3 text-base text-muted-foreground">
+              Espacio reservado para incorporar las variedades, precios y fotografías reales de
+              nuestras galletas.
+            </p>
+          </div>
+
+          {galletas.length > 0 ? (
+            <div className="mt-10 divide-y divide-border/80">
+              {galletas.map((cookie) => (
+                <div key={cookie.name} className="flex items-baseline justify-between gap-4 py-4">
+                  <div>
+                    <h3 className="font-display text-2xl font-semibold text-foreground">
+                      {cookie.name}
+                    </h3>
+                    <p className="mt-0.5 text-sm text-muted-foreground">{cookie.description}</p>
+                  </div>
+                  {cookie.price !== undefined && (
+                    <span className="shrink-0 text-base font-semibold tabular-nums text-foreground">
+                      ${cookie.price}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
+              <div className="divide-y divide-border/80 border-y border-border/80">
+                {[1, 2, 3].map((slot) => (
+                  <div
+                    key={slot}
+                    className="flex items-baseline justify-between gap-4 py-5 text-muted-foreground"
+                  >
+                    <div>
+                      <p className="font-display text-2xl font-medium text-foreground/75">
+                        Variedad de galleta {slot}
+                      </p>
+                      <p className="mt-0.5 text-sm">
+                        Nombre e ingredientes reales pendientes de confirmar.
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-xs uppercase tracking-[0.14em] text-sage">
+                      Por confirmar
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex aspect-[4/5] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-linen/60 p-8 text-center">
+                <p className="font-display text-2xl font-semibold text-sage">
+                  Fotografía real de galletas
+                </p>
+                <p className="mt-2 max-w-xs text-sm text-muted-foreground">
+                  Espacio listo para agregar la foto del menú o de las galletas reales de Moralato.
+                </p>
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </>
