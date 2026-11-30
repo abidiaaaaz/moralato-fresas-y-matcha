@@ -10,6 +10,7 @@ import churroCookie from "./galletas/churro-cookie.jpg.asset.json";
 import cheesecakeCookie from "./galletas/cheesecake-cookie.jpg.asset.json";
 import tripleChocolateChip from "./galletas/triple-chocolate-chip.jpg.asset.json";
 import lotusCookie from "./galletas/lotus-cookie.jpg.asset.json";
+import cuceiLogo from "./cucei-logo.webp.asset.json";
 
 /**
  * Carpeta centralizada de recursos reales de Moralato.
@@ -85,3 +86,8 @@ export const moralatoCookies = {
 } as const;
 
 export type CookieMediaKey = keyof typeof moralatoCookies;
+
+export const cuceiInstitutionLogo = {
+  url: cuceiLogo.url,
+  alt: "Logotipo oficial de CUCEI - Universidad de Guadalajara",
+} as const;

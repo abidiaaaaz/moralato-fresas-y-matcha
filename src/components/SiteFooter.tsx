@@ -1,4 +1,5 @@
 import { moralatoLocation } from "@/data/menu";
+import { cuceiInstitutionLogo } from "@/assets/moralato";
 
 const FOOTER_LINKS = [
   { href: "#destacado", label: "Destacado" },
@@ -50,26 +51,26 @@ export function SiteFooter() {
               </div>
               <div>
                 <dt className="inline font-medium text-foreground">Materia: </dt>
-                <dd className="inline">[Nombre de la materia]</dd>
+                <dd className="inline">Desarrollo de aplicaciones web en la nube y móviles.</dd>
               </div>
               <div>
                 <dt className="inline font-medium text-foreground">Profesor: </dt>
-                <dd className="inline">[Nombre del profesor]</dd>
+                <dd className="inline">ZEUS EMANUEL GUTIERREZ COBIAN.</dd>
               </div>
               <div>
                 <dt className="inline font-medium text-foreground">Calendario: </dt>
-                <dd className="inline">[Calendario escolar]</dd>
+                <dd className="inline">2026B.</dd>
               </div>
             </dl>
           </div>
 
-          <div className="md:col-span-3 md:flex md:justify-end">
-            <div className="flex h-28 w-full max-w-[210px] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-linen/60 px-4 text-center">
-              <span className="font-display text-lg font-semibold text-sage">CUCEI · UdeG</span>
-              <span className="mt-1 text-[11px] leading-snug text-muted-foreground">
-                Espacio reservado para logotipo oficial de CUCEI
-              </span>
-            </div>
+          <div className="flex items-start md:col-span-3 md:justify-end">
+            <img
+              src={cuceiInstitutionLogo.url}
+              alt={cuceiInstitutionLogo.alt}
+              loading="lazy"
+              className="h-auto w-full max-w-[230px] object-contain mix-blend-multiply"
+            />
           </div>
         </div>
 
